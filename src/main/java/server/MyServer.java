@@ -51,6 +51,7 @@ public class MyServer {
                     //3. 서비스 호출 (상품상세면 상품상세)
                     Integer id = req.getQuerystring().get("id"); //id를 꺼내는 줄
                     Product product = productService.findById(id);
+                    if (product == null) throw new RuntimeException("id를 찾을 수 없습니다.");
                     ResponseDTO<Product> res = new ResponseDTO<>("ok", product);
 
                     //4.응답
